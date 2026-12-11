@@ -237,7 +237,7 @@
     <div class="top-badges">
       <span class="badge-pill" onclick="abrirPagos()">💜 Yape / Plin</span>
       <span class="badge-pill" onclick="miau()">🔊 Miau</span>
-      <span class="badge-pill backup-top" onclick="abrirChat('Messenger')">🆘 Messenger de respaldo</span>
+      <span class="badge-pill backup-top" onclick="abrirChat('Instagram')">📸 Instagram de respaldo</span>
     </div>
   </header>
 
@@ -263,7 +263,7 @@
       <p style="font-size:0.86rem; color:#6c667d;">Pagos rápidos y seguros en soles (PEN):</p>
       <div class="pay-card">
         <strong>💜 YAPE / 🩵 PLIN</strong><br/>
-        <span>Indícanos tu plan por Instagram o Messenger; te enviamos el QR/número al instante.</span>
+        <span>Indícanos tu plan por WhatsApp (o por Instagram de respaldo); te enviamos el QR/número al instante.</span>
       </div>
       <p style="font-size:0.78rem; color:#6c667d;">Envía tu captura de pago y activamos tu cuenta en minutos.</p>
       <button class="close-modal" onclick="cerrarPagos()">Cerrar 🐾</button>
@@ -276,8 +276,8 @@
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTXM0wr7YaqJfctJvH_fY8xgcWRxHBq2rIothwCVfsx5dN9vVsgnItccns85xRNgk8r9P9uNElownST/pub?gid=342608650&single=true&output=csv";
 
     const ENLACES_CHAT = {
-      Instagram: "https://ig.me/m/donmichidigital",
-      Messenger: "https://m.me/61597139939255"
+      WhatsApp: "https://wa.me/message/RLMQBBMUHEFEI1",
+      Instagram: "https://ig.me/m/donmichidigital"
     };
 
     const SECCIONES_META = {
@@ -534,8 +534,8 @@
                 <span class="price" id="${cardId}-price">${escapeHTML(op0.precio)}</span>
                 <span class="old-price" id="${cardId}-old">${escapeHTML(op0.antes)}</span>
               </div>
-              <button class="btn-main" id="${cardId}-btn" onclick="pedirPlan('Instagram', ${sIdx}, ${iIdx})">Pedir por Instagram 🐾</button>
-              <button class="btn-backup" onclick="pedirPlan('Messenger', ${sIdx}, ${iIdx})">Pedir por Messenger</button>
+              <button class="btn-main" id="${cardId}-btn" onclick="pedirPlan('WhatsApp', ${sIdx}, ${iIdx})">Pedir por WhatsApp 🐾</button>
+              <button class="btn-backup" onclick="pedirPlan('Instagram', ${sIdx}, ${iIdx})">Respaldo por Instagram</button>
             </div>
           `;
           grid.appendChild(card);
