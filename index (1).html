@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="p:domain_verify" content="296870ff339ecdb500ba18e9f9b9ecfb" />
+  <title>Don Michi Digital 🐾 | IA, Estudio, Streaming &amp; Diseño</title>
+  <style>
+    :root {
+      --bg: #fdfcfe;
+      --text: #272336;
+      --muted: #6c667d;
+
+      /* 1. HADITO: Rosa palo pastel */
+      --hadito-bg: #fff5f8;
+      --hadito-border: #f9a8d4;
+      --hadito-pill-bg: #fce7f3;
+      --hadito-pill-text: #be185d;
+      --hadito-btn: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+
+      /* 2. VOLTINI: Celeste cielo pastel */
+      --voltini-bg: #f2f9ff;
+      --voltini-border: #7dd3fc;
+      --voltini-pill-bg: #e0f2fe;
+      --voltini-pill-text: #0369a1;
+      --voltini-btn: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+
+      /* 3. IMPUCHI: Verde menta pastel */
+      --impuchi-bg: #f2fcf6;
+      --impuchi-border: #86efac;
+      --impuchi-pill-bg: #dcfce7;
+      --impuchi-pill-text: #15803d;
+      --impuchi-btn: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+
+      /* 4. ZOKA: Lila / Morado clarito pastel */
+      --zoka-bg: #f9f5ff;
+      --zoka-border: #d8b4fe;
+      --zoka-pill-bg: #f3e8ff;
+      --zoka-pill-text: #7e22ce;
+      --zoka-btn: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
+
+    .paws-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.04;
+      background-image: radial-gradient(#ec4899 1.8px, transparent 1.8px), radial-gradient(#38bdf8 1.8px, transparent 1.8px);
+      background-size: 52px 52px; background-position: 0 0, 26px 26px;
+    }
+
+    header {
+      position: relative; z-index: 2;
+      background: linear-gradient(135deg, #221d2e 0%, #342d45 100%);
+      color: #fff; text-align: center; padding: 34px 16px 30px;
+      border-bottom-left-radius: 32px; border-bottom-right-radius: 32px;
+      box-shadow: 0 12px 30px rgba(34, 29, 46, 0.14);
+    }
+
+    .whiskers-logo {
+      width: 116px; height: 78px; margin: 0 auto 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(253, 224, 71, 0.45);
+      border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.2s ease;
+      animation: floatLogo 3.2s ease-in-out infinite;
+    }
+    .whiskers-logo:hover { transform: scale(1.06); }
+    @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    header h1 { font-size: 1.95rem; font-weight: 900; letter-spacing: -0.5px; }
+    header h1 span { color: #fde047; }
+    header p { color: #e2d9f3; font-size: 0.93rem; margin-top: 6px; max-width: 540px; margin-inline: auto; line-height: 1.45; }
+
+    .top-badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .badge-pill {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s; color: #fff;
+    }
+    .badge-pill:hover { background: rgba(255,255,255,0.2); transform: translateY(-1px); }
+    .badge-pill.backup-top { border-color: rgba(253, 224, 71, 0.6); color: #fde047; }
+
+    .controls {
+      position: sticky; top: 0; z-index: 15;
+      background: rgba(253, 252, 254, 0.93); backdrop-filter: blur(10px);
+      padding: 14px 16px; border-bottom: 1px solid #f1eef7;
+    }
+    .search-box { max-width: 520px; margin: 0 auto 10px; position: relative; }
+    .search-box input {
+      width: 100%; padding: 10px 16px 10px 40px; border-radius: 999px;
+      border: 1.5px solid #d8d0e5; font-size: 0.9rem; outline: none; background: #fff;
+    }
+    .search-box input:focus { border-color: #a855f7; }
+    .search-box span { position: absolute; left: 15px; top: 10px; font-size: 0.95rem; }
+
+    .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      border: 1.5px solid #e6e1f0; background: #fff; color: var(--text);
+      padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn.active { background: #221d2e; color: #fde047; border-color: #221d2e; }
+
+    .container { position: relative; z-index: 2; max-width: 1060px; margin: 0 auto; padding: 10px 16px; }
+
+    .section-title {
+      margin: 28px 0 14px; padding-bottom: 8px;
+      border-bottom: 2px solid #efeaf6;
+      display: flex; align-items: center; justify-content: space-between;
+      font-weight: 800; font-size: 1.15rem; color: var(--text);
+    }
+    .section-title small { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+    .card {
+      border-radius: 22px; padding: 18px; display: flex; flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 18px rgba(34, 29, 46, 0.045);
+      transition: all 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(34, 29, 46, 0.09); }
+
+    .card.hadito { background: var(--hadito-bg); border: 1.8px solid var(--hadito-border); }
+    .card.hadito .michi-badge { background: var(--hadito-pill-bg); color: var(--hadito-pill-text); }
+    .card.hadito .btn-main { background: var(--hadito-btn); color: #fff; }
+    .card.hadito .plan-select { border-color: var(--hadito-border); }
+
+    .card.voltini { background: var(--voltini-bg); border: 1.8px solid var(--voltini-border); }
+    .card.voltini .michi-badge { background: var(--voltini-pill-bg); color: var(--voltini-pill-text); }
+    .card.voltini .btn-main { background: var(--voltini-btn); color: #fff; }
+    .card.voltini .plan-select { border-color: var(--voltini-border); }
+
+    .card.impuchi { background: var(--impuchi-bg); border: 1.8px solid var(--impuchi-border); }
+    .card.impuchi .michi-badge { background: var(--impuchi-pill-bg); color: var(--impuchi-pill-text); }
+    .card.impuchi .btn-main { background: var(--impuchi-btn); color: #fff; }
+    .card.impuchi .plan-select { border-color: var(--impuchi-border); }
+
+    .card.zoka { background: var(--zoka-bg); border: 1.8px solid var(--zoka-border); }
+    .card.zoka .michi-badge { background: var(--zoka-pill-bg); color: var(--zoka-pill-text); }
+    .card.zoka .btn-main { background: var(--zoka-btn); color: #fff; }
+    .card.zoka .plan-select { border-color: var(--zoka-border); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .michi-badge {
+      font-size: 0.74rem; font-weight: 800; padding: 4px 11px 4px 6px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .sticker-avatar {
+      width: 28px; height: 28px; border-radius: 50%; background: #ffffff;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08); flex-shrink: 0; overflow: hidden;
+    }
+    .sticker-avatar svg { width: 24px; height: 24px; }
+
+    .duration { font-size: 0.72rem; font-weight: 800; color: var(--muted); letter-spacing: 0.3px; }
+    .card h3 { font-size: 1.08rem; font-weight: 800; margin: 12px 0 6px; color: var(--text); }
+    .desc { font-size: 0.82rem; color: var(--muted); line-height: 1.4; margin-bottom: 12px; min-height: 36px; }
+
+    .plan-select {
+      width: 100%; padding: 8px 10px; border-radius: 11px;
+      background: #ffffff; border: 1.5px solid #cbd5e1;
+      font-size: 0.81rem; font-weight: 700; color: var(--text);
+      margin-bottom: 12px; cursor: pointer; outline: none;
+    }
+
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+    .price { font-size: 1.45rem; font-weight: 900; color: var(--text); }
+    .old-price { font-size: 0.78rem; text-decoration: line-through; color: #9ca3af; }
+
+    .btn-main {
+      width: 100%; border: none; padding: 10px; border-radius: 12px;
+      font-weight: 800; font-size: 0.86rem; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+    }
+    .btn-backup {
+      display: block; text-align: center; margin-top: 7px; font-size: 0.72rem;
+      font-weight: 600; color: var(--muted); text-decoration: underline;
+      cursor: pointer; background: none; border: none; width: 100%;
+    }
+
+    .click-paw {
+      position: fixed; pointer-events: none; font-size: 1.3rem; z-index: 999;
+      animation: pawFade 0.8s ease-out forwards;
+    }
+    @keyframes pawFade { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-35px) scale(1.3); } }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(34, 29, 46, 0.65);
+      z-index: 50; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 24px; max-width: 400px; width: 100%; padding: 24px;
+      text-align: center; border: 2px solid #d8b4fe;
+    }
+    .pay-card {
+      background: #f9f5ff; border: 1.5px dashed #a855f7; border-radius: 14px;
+      padding: 12px; margin: 12px 0; font-size: 0.88rem;
+    }
+    .close-modal {
+      background: #221d2e; color: #fff; border: none; padding: 10px 20px;
+      border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #221d2e; color: #fde047; padding: 12px 20px; border-radius: 14px;
+      font-size: 0.85rem; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      display: none; z-index: 100; text-align: center; max-width: 92%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paws-bg"></div>
+
+  <header>
+    <div class="whiskers-logo" onclick="miau()" title="¡Miau! Toca la naricita de Don Michi">
+      <svg width="86" height="54" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 32 C26 26, 14 26, 6 28" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+        <path d="M40 38 C24 37, 12 39, 4 42" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M42 44 C26 48, 16 52, 8 57" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+        <path d="M78 32 C94 26, 106 26, 114 28" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+        <path d="M80 38 C96 37, 108 39, 116 42" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M78 44 C94 48, 104 52, 112 57" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+        <path d="M50 28 C50 24, 70 24, 70 28 C70 33, 63 40, 60 40 C57 40, 50 33, 50 28 Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="1.5"/>
+        <path d="M60 40 L60 47" stroke="#fbcfe8" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M48 48 Q54 55 60 47 Q66 55 72 48" stroke="#fbcfe8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+
+    <h1>Don <span>Michi</span> Digital</h1>
+    <p>Selecciona tu plataforma y despliega las opciones de cada gatito para ver precios y pedir al instante 🐾</p>
+
+    <div class="top-badges">
+      <span class="badge-pill" onclick="abrirPagos()">💜 Yape / Plin</span>
+      <span class="badge-pill" onclick="miau()">🔊 Miau</span>
+      <span class="badge-pill backup-top" onclick="abrirChat('Instagram')">📸 Instagram de respaldo</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Busca Gemini, Netflix, Canva, ChatGPT, Disney, AutoCAD, TikTok, Liga 1..." onkeyup="filtrar()" />
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="setCat('all', this)">🐾 Todo</button>
+      <button class="filter-btn" onclick="setCat('ia', this)">✨ IA &amp; Estudio</button>
+      <button class="filter-btn" onclick="setCat('diseno', this)">🎨 Diseño &amp; Software</button>
+      <button class="filter-btn" onclick="setCat('streaming', this)">🎬 Streaming &amp; Fútbol</button>
+      <button class="filter-btn" onclick="setCat('combos', this)">🎁 Combos &amp; Redes</button>
+    </div>
+  </div>
+
+  <div class="container" id="catalogContainer"></div>
+
+  <div class="modal-backdrop" id="payModal" onclick="cerrarPagos()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2>🐾 Medios de Pago — Don Michi</h2>
+      <p style="font-size:0.86rem; color:#6c667d;">Pagos rápidos y seguros en soles (PEN):</p>
+      <div class="pay-card">
+        <strong>💜 YAPE / 🩵 PLIN</strong><br/>
+        <span>Indícanos tu plan por WhatsApp (o por Instagram de respaldo); te enviamos el QR/número al instante.</span>
+      </div>
+      <p style="font-size:0.78rem; color:#6c667d;">Envía tu captura de pago y activamos tu cuenta en minutos.</p>
+      <button class="close-modal" onclick="cerrarPagos()">Cerrar 🐾</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+
+  <script>
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTXM0wr7YaqJfctJvH_fY8xgcWRxHBq2rIothwCVfsx5dN9vVsgnItccns85xRNgk8r9P9uNElownST/pub?gid=342608650&single=true&output=csv";
+
+    const ENLACES_CHAT = {
+      WhatsApp: "https://wa.me/message/RLMQBBMUHEFEI1",
+      Instagram: "https://ig.me/m/donmichidigital"
+    };
+
+    const SECCIONES_META = {
+      ia: {
+        titulo: "✨ Inteligencia Artificial & Estudio",
+        subtitulo: "Despliega cada tarjeta para elegir plan y duración"
+      },
+      diseno: {
+        titulo: "🎨 Diseño, Edición & Software",
+        subtitulo: "Planes mensuales, anuales y licencias permanentes"
+      },
+      streaming: {
+        titulo: "🎬 Streaming, Música & Fútbol en Vivo",
+        subtitulo: "Series, películas, anime, música y deportes"
+      },
+      combos: {
+        titulo: "🎁 Combos Ahorro, Redes, Juegos & VPN",
+        subtitulo: "Paquetes combinados, seguidores verificados, diamantes y VPN"
+      }
+    };
+
+    const ORDEN_SECCIONES = ["ia", "diseno", "streaming", "combos"];
+
+    const POSES = {
+      hadito: {
+        label: "Opción Hadito",
+        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M16 26L12 10L26 19Z M48 26L52 10L38 19Z" fill="#1f1b29"/><circle cx="32" cy="34" r="18" fill="#1f1b29"/><rect x="17" y="27" width="12" height="9" rx="2" stroke="#f472b6" stroke-width="2" fill="#fff" fill-opacity="0.15"/><rect x="35" y="27" width="12" height="9" rx="2" stroke="#f472b6" stroke-width="2" fill="#fff" fill-opacity="0.15"/><line x1="29" y1="31" x2="35" y2="31" stroke="#f472b6" stroke-width="2"/><circle cx="23" cy="31.5" r="2.2" fill="#fde047"/><circle cx="41" cy="31.5" r="2.2" fill="#fde047"/><path d="M29 40L35 40L32 43Z" fill="#f472b6"/><path d="M50 44L52 49L57 50L53 53L54 58L50 55L46 58L47 53L43 50L48 49Z" fill="#fde047"/></svg>`
+      },
+      voltini: {
+        label: "Opción Voltini",
+        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M16 26L12 10L26 19Z M48 26L52 10L38 19Z" fill="#1f1b29"/><circle cx="32" cy="34" r="18" fill="#1f1b29"/><path d="M13 32C13 20 51 20 51 32" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/><rect x="10" y="28" width="5" height="10" rx="2.5" fill="#0284c7"/><rect x="49" y="28" width="5" height="10" rx="2.5" fill="#0284c7"/><circle cx="25" cy="32" r="2.6" fill="#fde047"/><circle cx="39" cy="32" r="2.6" fill="#fde047"/><path d="M29 40L35 40L32 43Z" fill="#38bdf8"/></svg>`
+      },
+      impuchi: {
+        label: "Opción Impuchi",
+        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M16 26L12 10L26 19Z M48 26L52 10L38 19Z" fill="#1f1b29"/><circle cx="32" cy="35" r="18" fill="#1f1b29"/><ellipse cx="30" cy="17" rx="15" ry="6" transform="rotate(-12 30 17)" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/><circle cx="25" cy="33" r="2.6" fill="#fde047"/><circle cx="39" cy="33" r="2.6" fill="#fde047"/><path d="M29 41L35 41L32 44Z" fill="#f472b6"/></svg>`
+      },
+      zoka: {
+        label: "Opción Zoka",
+        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M16 24L12 8L26 17Z M48 24L52 8L38 17Z" fill="#1f1b29"/><circle cx="32" cy="29" r="16" fill="#1f1b29"/><circle cx="26" cy="28" r="2.4" fill="#fde047"/><circle cx="38" cy="28" r="2.4" fill="#fde047"/><path d="M29.5 34L34.5 34L32 36.5Z" fill="#f472b6"/><path d="M14 58L19 43L45 43L50 58Z" fill="#27272a"/><path d="M26 43L32 52L38 43Z" fill="#ffffff"/><path d="M30.5 44L33.5 44L34.5 55L32 57L29.5 55Z" fill="#92400e"/></svg>`
+      }
+    };
+
+    // Respaldo completo con tus 83 planes y precios actualizados (se muestra al instante y se sincroniza en vivo con Google Sheets)
+    const CATALOGO_RESPALDO = [{"id": "ia", "titulo": "✨ Inteligencia Artificial & Estudio", "subtitulo": "Despliega cada tarjeta para elegir plan y duración", "items": [{"nombre": "Google AI (Gemini Pro / Plus)", "keywords": "gemini google ai pro plus 18 meses 6 meses 5tb 400gb familiar nube", "opciones": [{"michi": "zoka", "code": "[M4-ZOKA] Gemini Pro 18 Meses + 5 TB - S/ 41", "duracion": "18 MESES · 5 TB", "precio": "S/ 41", "antes": "S/ 140", "desc": "Cuenta privada a tu correo con Gemini Pro + 5 TB en Google One por 18 meses.", "selectLabel": "⭐ Pro 18 Meses + 5 TB — S/ 41"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] Gemini Plus 6 Meses + 400 GB - S/ 48", "duracion": "6 MESES · 400 GB", "precio": "S/ 48", "antes": "S/ 108", "desc": "Acceso a modelos Pro y Flash + 400 GB en la nube por 6 meses.", "selectLabel": "Plus 6 Meses + 400 GB — S/ 48"}, {"michi": "zoka", "code": "[M4-ZOKA] Gemini Plus Familiar 6M (5 invitaciones) - S/ 58", "duracion": "6M · 5 CUPOS", "precio": "S/ 58", "antes": "5 cuentas", "desc": "Activado en tu correo + 400 GB; tú administras 5 invitaciones (garantía 30 días).", "selectLabel": "Familiar 6M (5 Cupos) — S/ 58"}]}, {"nombre": "ChatGPT Plus", "keywords": "chatgpt plus gpt compartido privado 1 mes 3 meses ia", "opciones": [{"michi": "voltini", "code": "[M2-VOLTINI] ChatGPT Plus Compartida 1 Mes - S/ 25", "duracion": "30 DÍAS · PERFIL", "precio": "S/ 25", "antes": "S/ 75", "desc": "Perfil compartido por 30 días para 1 dispositivo (análisis de archivos e imágenes).", "selectLabel": "Plan Compartido 1M — S/ 25"}, {"michi": "zoka", "code": "[M4-ZOKA] ChatGPT Plus Compartida 3 Meses - S/ 62", "duracion": "3 MESES · PERFIL", "precio": "S/ 62", "antes": "S/ 220", "desc": "Cuenta compartida por 3 meses continuos a precio promocional.", "selectLabel": "Plan Compartido 3M — S/ 62"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] ChatGPT Plus Privada 1 Mes - S/ 69", "duracion": "30 DÍAS · PRIVADA", "precio": "S/ 69", "antes": "S/ 75", "desc": "Cuenta privada exclusiva para ti durante 30 días sin compartir chats.", "selectLabel": "Cuenta Privada 1M — S/ 69"}]}, {"nombre": "Claude Pro (IA)", "keywords": "claude pro ia programar redaccion documentos pdf 1 mes", "opciones": [{"michi": "impuchi", "code": "[M3-IMPUCHI] Claude Pro Compartida 1 Mes - S/ 62", "duracion": "30 DÍAS", "precio": "S/ 62", "antes": "S/ 75", "desc": "Cuenta compartida por 30 días ideal para PDFs largos, redacción y código.", "selectLabel": "Claude Pro 1 Mes — S/ 62"}]}, {"nombre": "Turnitin, QuillBot & Grammarly", "keywords": "turnitin tesis similitud ia quillbot grammarly estudio 12 meses", "opciones": [{"michi": "hadito", "code": "[M1-HADITO] Turnitin Estudiante 12 Meses - S/ 39", "duracion": "12 MESES", "precio": "S/ 39", "antes": "Anual", "desc": "Plan estudiante anual para revisar similitud y detección de IA en trabajos y tesis.", "selectLabel": "Turnitin Estudiante 12M — S/ 39"}, {"michi": "hadito", "code": "[M1-HADITO] QuillBot Premium 1 Mes - S/ 28", "duracion": "30 DÍAS", "precio": "S/ 28", "antes": "S/ 45", "desc": "Cuenta global lista para usar por 30 días: parafraseo avanzado y corrector.", "selectLabel": "QuillBot Premium 1M — S/ 28"}, {"michi": "hadito", "code": "[M1-HADITO] Grammarly AI Pro 1 Mes - S/ 35", "duracion": "30 DÍAS", "precio": "S/ 35", "antes": "S/ 50", "desc": "Corrección avanzada de gramática y estilo con IA por 30 días (formato correo/clave).", "selectLabel": "Grammarly AI Pro 1M — S/ 35"}]}, {"nombre": "Productividad & PDF (iLovePDF / Notion)", "keywords": "ilovepdf notion edu plus pdf notas organizacion 12 meses", "opciones": [{"michi": "hadito", "code": "[M1-HADITO] iLovePDF Premium 12 Meses - S/ 21", "duracion": "12 MESES", "precio": "S/ 21", "antes": "S/ 150", "desc": "Acceso completo por 1 año para convertir, unir, comprimir y firmar PDFs sin límite.", "selectLabel": "iLovePDF Premium 12M — S/ 21"}, {"michi": "hadito", "code": "[M1-HADITO] Notion Edu Plus 12 Meses - S/ 31", "duracion": "12 MESES", "precio": "S/ 31", "antes": "S/ 120", "desc": "Cuenta Notion Education Plus por 12 meses para apuntes y organización.", "selectLabel": "Notion Edu Plus 12M — S/ 31"}]}, {"nombre": "Idiomas & Carrera (Duolingo / LinkedIn)", "keywords": "duolingo super idiomas linkedin career 1 mes 1 año 3 meses", "opciones": [{"michi": "zoka", "code": "[M4-ZOKA] Duolingo Super 30 Días - S/ 17", "duracion": "30 DÍAS", "precio": "S/ 17", "antes": "S/ 28", "desc": "Plan renovable por 30 días sin anuncios y con vidas ilimitadas.", "selectLabel": "Duolingo Super 1M — S/ 17"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] Duolingo Super 12 Meses - S/ 58", "duracion": "12 MESES", "precio": "S/ 58", "antes": "S/ 240", "desc": "Suscripción anual por 12 meses sin anuncios ni límite de vidas.", "selectLabel": "Duolingo Super 1 Año — S/ 58"}, {"michi": "hadito", "code": "[M1-HADITO] LinkedIn Career 3 Meses - S/ 21", "duracion": "3 MESES", "precio": "S/ 21", "antes": "S/ 240", "desc": "Link de activación para 3 meses de LinkedIn Premium Career.", "selectLabel": "LinkedIn Career 3M — S/ 21"}]}]}, {"id": "diseno", "titulo": "🎨 Diseño, Edición & Software", "subtitulo": "Planes mensuales, anuales y licencias permanentes", "items": [{"nombre": "Canva Pro (A tu correo)", "keywords": "canva pro 1 mes 3 meses 6 meses 12 meses 1 año correo diseno", "opciones": [{"michi": "hadito", "code": "[M1-HADITO] Canva Pro 1 Año (12 Meses) - S/ 31", "duracion": "12 MESES", "precio": "S/ 31", "antes": "S/ 190+", "desc": "12 meses de Canva Pro activados directamente en tu propio correo Gmail.", "selectLabel": "⭐ 1 Año (12 Meses) — S/ 31"}, {"michi": "voltini", "code": "[M2-VOLTINI] Canva Pro 1 Mes - S/ 10", "duracion": "1 MES", "precio": "S/ 10", "antes": "S/ 25", "desc": "Activación por 30 días con plantillas, fuentes y quitar fondos Pro.", "selectLabel": "1 Mes — S/ 10"}, {"michi": "voltini", "code": "[M2-VOLTINI] Canva Pro 3 Meses - S/ 14", "duracion": "3 MESES", "precio": "S/ 14", "antes": "S/ 75", "desc": "3 meses continuos de Canva Pro en tu cuenta.", "selectLabel": "3 Meses — S/ 14"}, {"michi": "voltini", "code": "[M2-VOLTINI] Canva Pro 6 Meses - S/ 20", "duracion": "6 MESES", "precio": "S/ 20", "antes": "S/ 140", "desc": "6 meses completos de herramientas Pro sin interrupciones.", "selectLabel": "6 Meses — S/ 20"}]}, {"nombre": "CapCut Pro & Filmora", "keywords": "capcut pro filmora editor video 1 mes 6 meses permanente", "opciones": [{"michi": "voltini", "code": "[M2-VOLTINI] CapCut Pro Perfil 1 Mes - S/ 18", "duracion": "30 DÍAS · PERFIL", "precio": "S/ 18", "antes": "S/ 38", "desc": "Perfil mensual para editar videos con efectos Pro y subtítulos automáticos.", "selectLabel": "CapCut Perfil 1M — S/ 18"}, {"michi": "voltini", "code": "[M2-VOLTINI] CapCut Pro Completa 1 Mes - S/ 28", "duracion": "30 DÍAS · COMPLETA", "precio": "S/ 28", "antes": "S/ 45", "desc": "Cuenta completa por 1 mes para editar sin marca de agua ni límites.", "selectLabel": "CapCut Completa 1M — S/ 28"}, {"michi": "voltini", "code": "[M2-VOLTINI] CapCut Pro 6 Meses - S/ 96", "duracion": "6 MESES", "precio": "S/ 96", "antes": "S/ 210", "desc": "6 meses continuos de CapCut Pro para creadores de contenido.", "selectLabel": "CapCut Pro 6M — S/ 96"}, {"michi": "hadito", "code": "[M1-HADITO] Filmora 12 de por vida - S/ 48", "duracion": "PERMANENTE", "precio": "S/ 48", "antes": "Pago Único", "desc": "Editor de video Wondershare Filmora 12 con licencia permanente para PC.", "selectLabel": "Filmora 12 Permanente — S/ 48"}]}, {"nombre": "Adobe & Figma", "keywords": "adobe express creative cloud photoshop illustrator figma pro 1 año", "opciones": [{"michi": "hadito", "code": "[M1-HADITO] Adobe Express Premium 12 Meses - S/ 17", "duracion": "12 MESES", "precio": "S/ 17", "antes": "S/ 120", "desc": "1 año de Adobe Express Premium para flyers, posts y videos (canjear en 24h).", "selectLabel": "Adobe Express 12M — S/ 17"}, {"michi": "zoka", "code": "[M4-ZOKA] Adobe Creative Cloud 1 Mes - S/ 80", "duracion": "30 DÍAS · SUITE", "precio": "S/ 80", "antes": "S/ 190", "desc": "Suite completa Adobe 2026 a tu correo por 1 mes (hasta 2 dispositivos).", "selectLabel": "Adobe Creative Cloud 1M — S/ 80"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] Figma Pro 1 Año - S/ 80", "duracion": "12 MESES", "precio": "S/ 80", "antes": "S/ 180", "desc": "Diseño UI/UX, prototipado avanzado y proyectos ilimitados por 1 año.", "selectLabel": "Figma Pro 1 Año — S/ 80"}]}, {"nombre": "Autodesk (AutoCAD / Revit / Civil 3D)", "keywords": "autodesk autocad revit civil 3d ingenieria arquitectura 6 meses 1 año", "opciones": [{"michi": "zoka", "code": "[M4-ZOKA] Autodesk Original 6 Meses - S/ 21", "duracion": "6 MESES", "precio": "S/ 21", "antes": "Licencia Edu", "desc": "AutoCAD, Revit, Civil 3D y más activados en tu correo personal por 6 meses.", "selectLabel": "Autodesk 6 Meses — S/ 21"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] Autodesk Original 1 Año - S/ 35", "duracion": "12 MESES", "precio": "S/ 35", "antes": "Anual", "desc": "Suscripción oficial de 12 meses a tu correo con toda la suite de ingeniería.", "selectLabel": "Autodesk 1 Año — S/ 35"}]}, {"nombre": "Microsoft Office & Windows 10/11", "keywords": "microsoft office 365 permanente windows 10 11 excel word powerpoint", "opciones": [{"michi": "impuchi", "code": "[M3-IMPUCHI] Microsoft Office 365 Plus (1 Año) - S/ 39", "duracion": "12 MESES · 5 PCS", "precio": "S/ 39", "antes": "S/ 260", "desc": "Suscripción 12 meses para hasta 5 PCs Windows (Word, Excel, PowerPoint).", "selectLabel": "Office 365 Plus (1 Año) — S/ 39"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] Microsoft Office Permanente (1 PC) - S/ 36", "duracion": "PERMANENTE", "precio": "S/ 36", "antes": "Pago Único", "desc": "Licencia permanente 2016/2019/2021/2024 para 1 PC Windows (activación CID).", "selectLabel": "Office Permanente 1 PC — S/ 36"}, {"michi": "zoka", "code": "[M4-ZOKA] Windows 10/11 Pro/Home Permanente - S/ 35", "duracion": "PERMANENTE", "precio": "S/ 35", "antes": "OEM / Retail", "desc": "Licencia OEM/Retail permanente para activar Windows 10 u 11 en 1 equipo.", "selectLabel": "Windows 10/11 — S/ 35"}]}, {"nombre": "Antivirus Originales (ESET / McAfee)", "keywords": "antivirus eset nod32 mcafee total protection 1 año 2 años pc", "opciones": [{"michi": "zoka", "code": "[M4-ZOKA] McAfee Total Protection 2 Años - S/ 39", "duracion": "2 AÑOS", "precio": "S/ 39", "antes": "24 Meses", "desc": "Protección completa contra virus y navegación segura para 1 PC por 2 años.", "selectLabel": "McAfee Total 2 Años — S/ 39"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] ESET NOD32 1 Año (1 Disp.) - S/ 48", "duracion": "12 MESES", "precio": "S/ 48", "antes": "Win / macOS", "desc": "Licencia oficial por 1 año reinstalable, compatible con Windows y macOS.", "selectLabel": "ESET NOD32 1 Año — S/ 48"}]}]}, {"id": "streaming", "titulo": "🎬 Streaming, Música & Fútbol en Vivo", "subtitulo": "Series, películas, anime, música y deportes", "items": [{"nombre": "Netflix", "keywords": "netflix premium 4k hits solo tv pc perfil 1 mes", "opciones": [{"michi": "voltini", "code": "[M2-VOLTINI] Netflix Perfil 1 Mes - S/ 18", "duracion": "30 DÍAS · PERFIL", "precio": "S/ 18", "antes": "S/ 25+", "desc": "Perfil privado de entrega al instante para ver series y películas por 30 días.", "selectLabel": "⭐ Perfil (1 Mes) — S/ 18"}, {"michi": "zoka", "code": "[M4-ZOKA] Netflix Premium 4K (1 Perfil) - S/ 21", "duracion": "30 DÍAS · 4K", "precio": "S/ 21", "antes": "S/ 30", "desc": "Perfil privado en calidad Ultra HD 4K por 30 días.", "selectLabel": "Premium 4K (1 Perfil) — S/ 21"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] Netflix Hits Solo TV/PC (1 Mes) - S/ 10", "duracion": "30 DÍAS · TV/PC", "precio": "S/ 10", "antes": "Ahorro", "desc": "Plan económico de 1 dispositivo exclusivo para Smart TV o computadora.", "selectLabel": "Hits Solo TV / PC — S/ 10"}]}, {"nombre": "HBO Max", "keywords": "hbo max estandar platino 4k cuenta completa perfil 1 mes", "opciones": [{"michi": "voltini", "code": "[M2-VOLTINI] HBO Max Estándar Perfil 1 Mes - S/ 10", "duracion": "30 DÍAS · PERFIL", "precio": "S/ 10", "antes": "S/ 24", "desc": "Perfil individual en Full HD con series de HBO, Warner y DC.", "selectLabel": "Estándar Perfil (1M) — S/ 10"}, {"michi": "voltini", "code": "[M2-VOLTINI] HBO Max Platino Perfil 1 Mes - S/ 13", "duracion": "30 DÍAS · PLATINO", "precio": "S/ 13", "antes": "S/ 35", "desc": "Perfil individual en 4K Ultra HD + partidos de Champions League.", "selectLabel": "Platino Perfil (1M) — S/ 13"}, {"michi": "voltini", "code": "[M2-VOLTINI] HBO Max Estándar Completa 1 Mes - S/ 17", "duracion": "30 DÍAS · COMPLETA", "precio": "S/ 17", "antes": "S/ 30", "desc": "Cuenta completa estándar por 30 días para compartir en casa.", "selectLabel": "Cuenta Completa Estándar — S/ 17"}]}, {"nombre": "Amazon Prime Video", "keywords": "amazon prime video perfil 1 mes 3 meses cuenta completa", "opciones": [{"michi": "voltini", "code": "[M2-VOLTINI] Prime Video Perfil 1 Mes - S/ 10", "duracion": "1 MES · PERFIL", "precio": "S/ 10", "antes": "S/ 20", "desc": "Perfil privado con acceso a series originales, películas y estrenos.", "selectLabel": "Perfil 1 Mes — S/ 10"}, {"michi": "zoka", "code": "[M4-ZOKA] Prime Video Perfil 3 Meses - S/ 25", "duracion": "3 MESES · PERFIL", "precio": "S/ 25", "antes": "S/ 60", "desc": "Perfil renovable por 3 meses continuos sin renovar cada mes.", "selectLabel": "Perfil 3 Meses — S/ 25"}, {"michi": "voltini", "code": "[M2-VOLTINI] Prime Video Completa 1 Mes - S/ 22", "duracion": "1 MES · COMPLETA", "precio": "S/ 22", "antes": "S/ 25", "desc": "Cuenta completa privada con múltiples perfiles por 30 días.", "selectLabel": "Cuenta Completa 1M — S/ 22"}]}, {"nombre": "Disney+", "keywords": "disney plus estandar premium 7 espn deportes cuenta completa perfil", "opciones": [{"michi": "zoka", "code": "[M4-ZOKA] Disney+ Estándar Perfil 1 Mes - S/ 10", "duracion": "30 DÍAS · ESTÁNDAR", "precio": "S/ 10", "antes": "S/ 28", "desc": "1 perfil por 30 días con Disney, Pixar, Marvel, Star Wars y NatGeo.", "selectLabel": "Estándar Perfil (1M) — S/ 10"}, {"michi": "voltini", "code": "[M2-VOLTINI] Disney+ Premium 7 ESPN Perfil 1 Mes - S/ 16", "duracion": "30 DÍAS · 7 ESPN", "precio": "S/ 16", "antes": "S/ 45", "desc": "1 perfil en 4K con los 7 canales deportivos de ESPN en vivo por 30 días.", "selectLabel": "Premium + 7 ESPN (1M) — S/ 16"}, {"michi": "voltini", "code": "[M2-VOLTINI] Disney+ Cuenta Completa Estándar - S/ 31", "duracion": "30 DÍAS · COMPLETA", "precio": "S/ 31", "antes": "S/ 45", "desc": "Cuenta completa estándar de entrega al instante para toda la familia.", "selectLabel": "Cuenta Completa Estándar — S/ 31"}]}, {"nombre": "Paramount+, Apple TV+, ViX, Universal+ & MUBI", "keywords": "paramount apple tv vix universal mubi cine peliculas series perfil", "opciones": [{"michi": "voltini", "code": "[M2-VOLTINI] Paramount+ Estándar Perfil 1 Mes - S/ 10", "duracion": "30 DÍAS · PERFIL", "precio": "S/ 10", "antes": "S/ 18", "desc": "1 perfil por 30 días con películas, series y estrenos.", "selectLabel": "Paramount+ Perfil — S/ 10"}, {"michi": "voltini", "code": "[M2-VOLTINI] Paramount+ Completa Estándar 1 Mes - S/ 20", "duracion": "30 DÍAS · COMPLETA", "precio": "S/ 20", "antes": "S/ 25", "desc": "Cuenta completa estándar por 30 días.", "selectLabel": "Paramount+ Completa — S/ 20"}, {"michi": "voltini", "code": "[M2-VOLTINI] Apple TV+ Perfil 1 Mes - S/ 10", "duracion": "30 DÍAS · PERFIL", "precio": "S/ 10", "antes": "S/ 25", "desc": "Perfil de entrega al instante con series originales de Apple TV+.", "selectLabel": "Apple TV+ Perfil — S/ 10"}, {"michi": "hadito", "code": "[M1-HADITO] ViX Premium Perfil 1 Mes - S/ 9", "duracion": "30 DÍAS · PERFIL", "precio": "S/ 9", "antes": "S/ 18", "desc": "1 perfil (1 pantalla) por 30 días con novelas, cine latino y fútbol.", "selectLabel": "ViX Premium Perfil — S/ 9"}, {"michi": "voltini", "code": "[M2-VOLTINI] Universal+ Perfil Premium 1 Mes - S/ 9", "duracion": "30 DÍAS · PERFIL", "precio": "S/ 9", "antes": "S/ 20", "desc": "Perfil premium al instante con series y películas de Universal.", "selectLabel": "Universal+ Perfil — S/ 9"}, {"michi": "zoka", "code": "[M4-ZOKA] MUBI Perfil 30 Días - S/ 10", "duracion": "30 DÍAS · CINE", "precio": "S/ 10", "antes": "S/ 35", "desc": "1 perfil (1 dispositivo) por 30 días de cine independiente y festivales.", "selectLabel": "MUBI Cine (1M) — S/ 10"}]}, {"nombre": "Anime & Doramas (Crunchyroll / Viki / DramaBox)", "keywords": "crunchyroll anime viki rakuten dramabox reelshort doramas kdramas", "opciones": [{"michi": "impuchi", "code": "[M3-IMPUCHI] Crunchyroll Perfil 1 Mes - S/ 10", "duracion": "30 DÍAS · ANIME", "precio": "S/ 10", "antes": "S/ 22", "desc": "Perfil individual sin anuncios con estrenos de anime en simulcast.", "selectLabel": "Crunchyroll Perfil (1M) — S/ 10"}, {"michi": "voltini", "code": "[M2-VOLTINI] Crunchyroll Completa 1 Mes - S/ 31", "duracion": "30 DÍAS · COMPLETA", "precio": "S/ 31", "antes": "S/ 35", "desc": "Cuenta completa privada de Crunchyroll por 30 días.", "selectLabel": "Crunchyroll Completa — S/ 31"}, {"michi": "voltini", "code": "[M2-VOLTINI] Rakuten Viki Plus Perfil 1 Mes - S/ 10", "duracion": "30 DÍAS · K-DRAMAS", "precio": "S/ 10", "antes": "S/ 25", "desc": "Perfil mensual para ver K-dramas y series asiáticas sin publicidad.", "selectLabel": "Viki Plus Perfil (1M) — S/ 10"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] DramaBox / ReelShort APK 1 Mes - S/ 11", "duracion": "30 DÍAS · ANDROID", "precio": "S/ 11", "antes": "Capítulos VIP", "desc": "APK VIP solo para Android con capítulos de series cortas desbloqueados.", "selectLabel": "DramaBox / ReelShort APK — S/ 11"}]}, {"nombre": "Música & YouTube (Spotify / YT / Apple Music / Deezer)", "keywords": "spotify youtube premium music apk apple music deezer musica", "opciones": [{"michi": "impuchi", "code": "[M3-IMPUCHI] Spotify Premium APK 1 Mes - S/ 11", "duracion": "30 DÍAS · APK", "precio": "S/ 11", "antes": "S/ 20", "desc": "APK renovable solo para Android para escuchar música sin anuncios.", "selectLabel": "Spotify APK (1M) — S/ 11"}, {"michi": "zoka", "code": "[M4-ZOKA] Spotify Premium 1 Mes - S/ 18", "duracion": "30 DÍAS", "precio": "S/ 18", "antes": "S/ 21", "desc": "Cuenta Spotify Premium por 1 mes con descargas offline y sin anuncios.", "selectLabel": "Spotify Premium (1M) — S/ 18"}, {"michi": "zoka", "code": "[M4-ZOKA] Spotify Individual 3 Meses - S/ 40", "duracion": "3 MESES", "precio": "S/ 40", "antes": "S/ 62", "desc": "Plan individual de Spotify Premium por 3 meses continuos.", "selectLabel": "Spotify Individual (3M) — S/ 40"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] YouTube Premium + Music APK 1 Mes - S/ 10", "duracion": "30 DÍAS · APK", "precio": "S/ 10", "antes": "S/ 24", "desc": "APK solo Android: videos y música sin anuncios ni cortes en segundo plano.", "selectLabel": "YouTube + Music APK — S/ 10"}, {"michi": "zoka", "code": "[M4-ZOKA] YouTube Premium a tu correo 1 Mes - S/ 17", "duracion": "30 DÍAS · TU CORREO", "precio": "S/ 17", "antes": "S/ 24", "desc": "Activación a tu correo propio por 30 días con YouTube Music incluido.", "selectLabel": "YouTube a tu correo (1M) — S/ 17"}, {"michi": "hadito", "code": "[M1-HADITO] YouTube Permanente Solo TV - S/ 28", "duracion": "PERMANENTE · TV", "precio": "S/ 28", "antes": "Pago Único", "desc": "Pago único para ver YouTube sin anuncios de por vida solo en Smart TV.", "selectLabel": "YouTube Permanente TV — S/ 28"}, {"michi": "hadito", "code": "[M1-HADITO] Apple Music 5 Meses - S/ 17", "duracion": "5 MESES", "precio": "S/ 17", "antes": "S/ 95", "desc": "Enlace de activación por 5 meses de música en alta fidelidad.", "selectLabel": "Apple Music (5 Meses) — S/ 17"}, {"michi": "voltini", "code": "[M2-VOLTINI] Deezer Premium Familiar 1 Mes - S/ 21", "duracion": "30 DÍAS · FAMILIAR", "precio": "S/ 21", "antes": "S/ 30", "desc": "Plan familiar de Deezer sin anuncios por 30 días.", "selectLabel": "Deezer Familiar (1M) — S/ 21"}]}, {"nombre": "Fútbol Peruano & TV en Vivo (Liga 1 MAX / IPTV)", "keywords": "directv go movistar tv liga 1 max futbol peruano iptv flujo tv tele latino xuper", "opciones": [{"michi": "voltini", "code": "[M2-VOLTINI] DirecTV GO Perfil 1 Mes - S/ 31", "duracion": "30 DÍAS · TV", "precio": "S/ 31", "antes": "TV en vivo", "desc": "Perfil mensual con canales de TV en vivo, deportes y películas.", "selectLabel": "DirecTV GO Perfil (1M) — S/ 31"}, {"michi": "zoka", "code": "[M4-ZOKA] DirecTV GO + Liga 1 MAX (No excl.) - S/ 33", "duracion": "30 DÍAS · LIGA 1", "precio": "S/ 33", "antes": "Fútbol en vivo", "desc": "Partidos de la Liga 1 MAX en vivo + 7 canales ESPN por 1 mes.", "selectLabel": "DirecTV GO + Liga 1 MAX — S/ 33"}, {"michi": "zoka", "code": "[M4-ZOKA] Movistar TV + Liga 1 MAX Perfil TV - S/ 36", "duracion": "30 DÍAS · TV", "precio": "S/ 36", "antes": "Fútbol Peruano", "desc": "Activación en Smart TV con canales locales y fútbol peruano por 1 mes.", "selectLabel": "Movistar TV + Liga 1 MAX — S/ 36"}, {"michi": "voltini", "code": "[M2-VOLTINI] IPTV Premium Perfil 1 Mes - S/ 11", "duracion": "30 DÍAS · IPTV", "precio": "S/ 11", "antes": "Canales HD", "desc": "Perfil de entrega al instante con canales en vivo, películas y series.", "selectLabel": "IPTV Premium (1M) — S/ 11"}, {"michi": "hadito", "code": "[M1-HADITO] Flujo TV 30 Días (1 Disp.) - S/ 18", "duracion": "30 DÍAS · 1 DISP", "precio": "S/ 18", "antes": "TV + Pelis", "desc": "TV latina, deportes y estrenos en HD para 1 dispositivo por 30 días.", "selectLabel": "Flujo TV (1M) — S/ 18"}, {"michi": "voltini", "code": "[M2-VOLTINI] Tele Latino 1 Mes (1 Disp.) - S/ 14", "duracion": "30 DÍAS · 1 DISP", "precio": "S/ 14", "antes": "TV + Pelis", "desc": "Canales latinos, deportes y catálogo VOD para 1 dispositivo.", "selectLabel": "Tele Latino (1M) — S/ 14"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] Xuper TV Android 1 Mes - S/ 13", "duracion": "30 DÍAS · ANDROID", "precio": "S/ 13", "antes": "Solo Android", "desc": "Canales en vivo y series con reproducción fluida solo para Android.", "selectLabel": "Xuper TV Android (1M) — S/ 13"}]}]}, {"id": "combos", "titulo": "🎁 Combos Ahorro, Redes, Juegos & VPN", "subtitulo": "Paquetes combinados, seguidores verificados, diamantes y VPN", "items": [{"nombre": "Combos Ahorro (Streaming e IA)", "keywords": "combo duo disney paramount gemini canva business ahorro", "opciones": [{"michi": "impuchi", "code": "[M3-IMPUCHI] Combo Disney+ Premium + Paramount+ Platino - S/ 25", "duracion": "COMBO · 2 APPS", "precio": "S/ 25", "antes": "S/ 30", "desc": "Dúo de entretenimiento con perfiles de Disney+ Premium y Paramount+ Platino.", "selectLabel": "⭐ Disney+ + Paramount+ — S/ 25"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] Combo Gemini Pro + Canva Business - S/ 25", "duracion": "COMBO · IA + DISEÑO", "precio": "S/ 25", "antes": "S/ 40", "desc": "Combo ideal de IA + diseño profesional en un solo paquete.", "selectLabel": "Gemini Pro + Canva Business — S/ 25"}]}, {"nombre": "Redes Sociales (TikTok / Facebook / Panel)", "keywords": "panel seguidores tiktok 1k vistas reacciones comentarios facebook redes", "opciones": [{"michi": "hadito", "code": "[M1-HADITO] Panel de Seguidores Permanente - S/ 21", "duracion": "ACCESO PERMANENTE", "precio": "S/ 21", "antes": "Con tutoriales", "desc": "Acceso permanente con tutoriales para enviar seguidores, likes y vistas.", "selectLabel": "⭐ Panel Seguidores Permanente — S/ 21"}, {"michi": "voltini", "code": "[M2-VOLTINI] TikTok 1K Seguidores Directo - S/ 48", "duracion": "SIN CONTRASEÑA", "precio": "S/ 48", "antes": "1,000 Seguidores", "desc": "1,000 seguidores para tu cuenta pública de TikTok sin pedir contraseña.", "selectLabel": "TikTok 1K Seguidores — S/ 48"}, {"michi": "voltini", "code": "[M2-VOLTINI] TikTok Vistas Directo - S/ 31", "duracion": "SIN CONTRASEÑA", "precio": "S/ 31", "antes": "Entrega rápida", "desc": "Paquete directo de vistas para impulsar tu video público en TikTok.", "selectLabel": "TikTok Vistas — S/ 31"}, {"michi": "voltini", "code": "[M2-VOLTINI] TikTok Reacciones Directo - S/ 39", "duracion": "SIN CONTRASEÑA", "precio": "S/ 39", "antes": "Entrega rápida", "desc": "Paquete directo de likes/reacciones para tu publicación de TikTok.", "selectLabel": "TikTok Reacciones — S/ 39"}, {"michi": "voltini", "code": "[M2-VOLTINI] Facebook Comentarios Directo - S/ 22", "duracion": "SIN CONTRASEÑA", "precio": "S/ 22", "antes": "Interacción", "desc": "Paquete de comentarios para darle movimiento a tu post de Facebook.", "selectLabel": "Facebook Comentarios — S/ 22"}, {"michi": "voltini", "code": "[M2-VOLTINI] Facebook Reacciones Directo - S/ 35", "duracion": "SIN CONTRASEÑA", "precio": "S/ 35", "antes": "Interacción", "desc": "Paquete de reacciones directas para tu publicación de Facebook.", "selectLabel": "Facebook Reacciones — S/ 35"}]}, {"nombre": "Juegos & Discord (Free Fire / Discord Nitro)", "keywords": "free fire diamantes discord nitro 3 meses boosts gamer recargas", "opciones": [{"michi": "voltini", "code": "[M2-VOLTINI] Free Fire 110 Diamantes (Por ID) - S/ 7", "duracion": "POR ID · SIN CLAVE", "precio": "S/ 7", "antes": "Directo", "desc": "Recarga rápida enviando solo tu ID de jugador (sin contraseña).", "selectLabel": "Free Fire 110 Diamantes — S/ 7"}, {"michi": "impuchi", "code": "[M3-IMPUCHI] Free Fire 520 + 52 Diamantes (Por ID) - S/ 29", "duracion": "POR ID · SIN CLAVE", "precio": "S/ 29", "antes": "Directo", "desc": "572 diamantes totales acreditados directamente a tu ID de Free Fire.", "selectLabel": "Free Fire 520 + 52 Diam. — S/ 29"}, {"michi": "hadito", "code": "[M1-HADITO] Discord Nitro 3 Meses (+2 Boosts) - S/ 22", "duracion": "3 MESES · 2 BOOSTS", "precio": "S/ 22", "antes": "S/ 95", "desc": "Código promocional de Discord Nitro por 3 meses con 2 Boosts incluidos.", "selectLabel": "Discord Nitro (3 Meses) — S/ 22"}]}, {"nombre": "VPN Segura (NordVPN / Proton VPN)", "keywords": "nordvpn proton vpn seguridad privacidad streaming 1 mes", "opciones": [{"michi": "impuchi", "code": "[M3-IMPUCHI] NordVPN 1 Mes - S/ 17", "duracion": "30 DÍAS", "precio": "S/ 17", "antes": "S/ 40", "desc": "Navegación privada y desbloqueo de catálogos por 30 días.", "selectLabel": "NordVPN (1 Mes) — S/ 17"}, {"michi": "hadito", "code": "[M1-HADITO] Proton VPN 1 Mes (10 Disp.) - S/ 22", "duracion": "30 DÍAS · 10 DISP", "precio": "S/ 22", "antes": "S/ 35", "desc": "Cuenta de 30 días compatible con iOS, Android y PC hasta 10 dispositivos.", "selectLabel": "Proton VPN (1 Mes) — S/ 22"}]}]}];
+
+    let CATALOGO = CATALOGO_RESPALDO;
+    let currentCat = "all";
+
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const c = clean[i];
+        const next = clean[i + 1];
+
+        if (inQuotes) {
+          if (c === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (c === '"') {
+            inQuotes = false;
+          } else {
+            field += c;
+          }
+        } else {
+          if (c === '"') {
+            inQuotes = true;
+          } else if (c === ',') {
+            row.push(field.trim());
+            field = "";
+          } else if (c === '\r' && next === '\n') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (c === '\n' || c === '\r') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += c;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(cell => cell !== ""));
+    }
+
+    function sincronizarPrecioTexto(texto, precio) {
+      if (!texto || !precio) return texto;
+      return texto.replace(/([—\-]\s*)S\/\s*[\d.,]+/i, `$1${precio}`);
+    }
+
+    function construirCatalogoDesdeCSV(csvText) {
+      const rows = parseCSV(csvText);
+      if (rows.length < 2) return [];
+
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+      const idx = (name) => headers.indexOf(name);
+
+      const iCat = idx("categoria");
+      const iTar = idx("tarjeta");
+      const iKey = idx("keywords");
+      const iMas = idx("mascota");
+      const iLab = idx("plan_label");
+      const iPre = idx("precio");
+      const iAnt = idx("precio_antes");
+      const iDur = idx("duracion");
+      const iDes = idx("descripcion");
+      const iCod = idx("codigo_pedido");
+      const iAct = idx("activo");
+
+      if (iTar < 0 || iPre < 0) return [];
+
+      const seccionesMap = {};
+
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const activoVal = (iAct >= 0 ? (cols[iAct] || "") : "SI").toUpperCase().trim();
+        if (["NO", "FALSE", "0", "AGOTADO", "OFF"].includes(activoVal)) continue;
+
+        const cat = (iCat >= 0 ? (cols[iCat] || "combos") : "combos").toLowerCase().trim();
+        const tarjeta = (cols[iTar] || "").trim();
+        if (!tarjeta) continue;
+
+        let michi = (iMas >= 0 ? (cols[iMas] || "hadito") : "hadito").toLowerCase().trim();
+        if (!POSES[michi]) michi = "hadito";
+
+        const precio = (cols[iPre] || "").trim();
+        const antes = (iAnt >= 0 ? (cols[iAnt] || "") : "").trim();
+        const duracion = (iDur >= 0 ? (cols[iDur] || "") : "").trim();
+        const desc = (iDes >= 0 ? (cols[iDes] || "") : "").trim();
+        const keywords = (iKey >= 0 ? (cols[iKey] || "") : "").trim();
+        const rawLabel = (iLab >= 0 && cols[iLab] ? cols[iLab] : `${tarjeta} — ${precio}`).trim();
+        const rawCode = (iCod >= 0 && cols[iCod] ? cols[iCod] : `[${michi.toUpperCase()}] ${tarjeta} - ${precio}`).trim();
+
+        const selectLabel = sincronizarPrecioTexto(rawLabel, precio);
+        const code = sincronizarPrecioTexto(rawCode, precio);
+
+        if (!seccionesMap[cat]) {
+          seccionesMap[cat] = { cardsOrder: [], cardsMap: {} };
+        }
+        const secData = seccionesMap[cat];
+
+        if (!secData.cardsMap[tarjeta]) {
+          secData.cardsMap[tarjeta] = {
+            nombre: tarjeta,
+            keywords: keywords,
+            opciones: []
+          };
+          secData.cardsOrder.push(tarjeta);
+        } else if (keywords) {
+          secData.cardsMap[tarjeta].keywords += " " + keywords;
+        }
+
+        secData.cardsMap[tarjeta].opciones.push({
+          michi,
+          code,
+          duracion,
+          precio,
+          antes,
+          desc,
+          selectLabel
+        });
+      }
+
+      const resultado = [];
+      const todasCats = [...ORDEN_SECCIONES, ...Object.keys(seccionesMap).filter(c => !ORDEN_SECCIONES.includes(c))];
+
+      todasCats.forEach(cat => {
+        const secData = seccionesMap[cat];
+        if (!secData || secData.cardsOrder.length === 0) return;
+        const meta = SECCIONES_META[cat] || {
+          titulo: "🐾 " + cat.toUpperCase(),
+          subtitulo: "Opciones disponibles"
+        };
+        resultado.push({
+          id: cat,
+          titulo: meta.titulo,
+          subtitulo: meta.subtitulo,
+          items: secData.cardsOrder.map(nombre => secData.cardsMap[nombre])
+        });
+      });
+
+      return resultado;
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCatalogo() {
+      const container = document.getElementById("catalogContainer");
+      container.innerHTML = "";
+
+      CATALOGO.forEach((sec, sIdx) => {
+        const secDiv = document.createElement("div");
+        secDiv.className = "section-block";
+        secDiv.setAttribute("data-section", sec.id);
+
+        secDiv.innerHTML = `
+          <div class="section-title">
+            <span>${escapeHTML(sec.titulo)}</span>
+            <small>${escapeHTML(sec.subtitulo)}</small>
+          </div>
+          <div class="grid" id="grid-${escapeHTML(sec.id)}"></div>
+        `;
+        container.appendChild(secDiv);
+
+        const grid = secDiv.querySelector(`#grid-${CSS.escape(sec.id)}`);
+
+        sec.items.forEach((item, iIdx) => {
+          const op0 = item.opciones[0];
+          const cardId = `card-${sIdx}-${iIdx}`;
+          const card = document.createElement("div");
+          card.className = `card ${op0.michi}`;
+          card.id = cardId;
+          card.setAttribute("data-keywords", (item.nombre + " " + item.keywords).toLowerCase());
+
+          let selectorHTML = "";
+          if (item.opciones.length > 1) {
+            const opts = item.opciones.map((o, idx) => `<option value="${idx}">${escapeHTML(o.selectLabel)}</option>`).join("");
+            selectorHTML = `<select class="plan-select" id="${cardId}-select" onchange="cambiarPlan(${sIdx}, ${iIdx}, this.value)">${opts}</select>`;
+          }
+
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <span class="michi-badge" id="${cardId}-badge">
+                  <span class="sticker-avatar">${POSES[op0.michi].svg}</span>
+                  <span>${POSES[op0.michi].label}</span>
+                </span>
+                <span class="duration" id="${cardId}-dur">${escapeHTML(op0.duracion)}</span>
+              </div>
+              <h3>${escapeHTML(item.nombre)}</h3>
+              <p class="desc" id="${cardId}-desc">${escapeHTML(op0.desc)}</p>
+              ${selectorHTML}
+            </div>
+            <div>
+              <div class="price-row">
+                <span class="price" id="${cardId}-price">${escapeHTML(op0.precio)}</span>
+                <span class="old-price" id="${cardId}-old">${escapeHTML(op0.antes)}</span>
+              </div>
+              <button class="btn-main" id="${cardId}-btn" onclick="pedirPlan('WhatsApp', ${sIdx}, ${iIdx})">Pedir por WhatsApp 🐾</button>
+              <button class="btn-backup" onclick="pedirPlan('Instagram', ${sIdx}, ${iIdx})">Respaldo por Instagram</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      });
+
+      filtrar();
+    }
+
+    function cambiarPlan(sIdx, iIdx, opIdx) {
+      miau();
+      opIdx = parseInt(opIdx, 10);
+
+      const op = CATALOGO[sIdx].items[iIdx].opciones[opIdx];
+      const cardId = `card-${sIdx}-${iIdx}`;
+      const card = document.getElementById(cardId);
+
+      card.className = `card ${op.michi}`;
+      document.getElementById(`${cardId}-badge`).innerHTML = `
+        <span class="sticker-avatar">${POSES[op.michi].svg}</span>
+        <span>${POSES[op.michi].label}</span>
+      `;
+      document.getElementById(`${cardId}-dur`).textContent = op.duracion;
+      document.getElementById(`${cardId}-desc`).textContent = op.desc;
+      document.getElementById(`${cardId}-price`).textContent = op.precio;
+      document.getElementById(`${cardId}-old`).textContent = op.antes;
+    }
+
+    function pedirPlan(canal, sIdx, iIdx) {
+      const sel = document.getElementById(`card-${sIdx}-${iIdx}-select`);
+      const opIdx = sel ? parseInt(sel.value, 10) : 0;
+      const op = CATALOGO[sIdx].items[iIdx].opciones[opIdx];
+      if (navigator.clipboard && op && op.code) {
+        navigator.clipboard.writeText(`Hola Don Michi 🐾 quiero pedir: ${op.code}`).catch(() => {});
+      }
+      abrirChat(canal, op ? op.code : "");
+    }
+
+    function abrirChat(canal, planCode = "") {
+      miau();
+
+      const toast = document.getElementById("toast");
+      toast.textContent = planCode
+        ? `🐾 Pedido copiado. ¡Pégalo en ${canal}!`
+        : `🐾 ¡Miau! Abriendo ${canal}…`;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 4000);
+      window.open(ENLACES_CHAT[canal], "_blank", "noopener,noreferrer");
+    }
+
+    function miau() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(410, ctx.currentTime + 0.42);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.46);
+      } catch (e) {}
+    }
+
+    document.addEventListener("click", (e) => {
+      const paw = document.createElement("div");
+      paw.className = "click-paw";
+      paw.textContent = "🐾";
+      paw.style.left = (e.clientX - 10) + "px";
+      paw.style.top = (e.clientY - 10) + "px";
+      document.body.appendChild(paw);
+      setTimeout(() => paw.remove(), 800);
+    });
+
+    function setCat(cat, btn) {
+      miau();
+      currentCat = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filtrar();
+    }
+
+    function filtrar() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      document.querySelectorAll(".section-block").forEach(sec => {
+        const secCat = sec.getAttribute("data-section");
+        const catMatch = (currentCat === "all" || currentCat === secCat);
+        let visibleCards = 0;
+
+        sec.querySelectorAll(".card").forEach(card => {
+          const text = (card.innerText + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
+          const show = catMatch && (!q || text.includes(q));
+          card.style.display = show ? "flex" : "none";
+          if (show) visibleCards++;
+        });
+
+        sec.style.display = visibleCards > 0 ? "block" : "none";
+      });
+    }
+
+    function abrirPagos() { miau(); document.getElementById("payModal").style.display = "flex"; }
+    function cerrarPagos() { document.getElementById("payModal").style.display = "none"; }
+
+    async function cargarCatalogoEnVivo() {
+      renderCatalogo();
+
+      const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+      const urls = [`${SHEET_CSV_URL}${sep}t=${Date.now()}`, SHEET_CSV_URL];
+
+      for (const url of urls) {
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) continue;
+          const csvText = await resp.text();
+          const liveCatalog = construirCatalogoDesdeCSV(csvText);
+          if (liveCatalog.length > 0) {
+            CATALOGO = liveCatalog;
+            renderCatalogo();
+            return;
+          }
+        } catch (err) {
+          // Si se abre localmente (file:///), se mantiene el respaldo completo con los 83 planes actualizados
+        }
+      }
+    }
+
+    cargarCatalogoEnVivo();
+  </script>
+</body>
+</html>
